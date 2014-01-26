@@ -19,7 +19,7 @@
 
 Name: openchange
 Version: 2.0
-Release: 2%{?dist}
+Release: 4%{?dist}
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
@@ -277,6 +277,12 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.0-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.0-3
+- Mass rebuild 2013-12-27
+
 * Thu Sep 19 2013 Milan Crha <mcrha@redhat.com> - 2.0-2
 - Add patch to fix multilib issue in libmapi/version.h
 - Move devel-docs subpackage to noarch
