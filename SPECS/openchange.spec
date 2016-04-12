@@ -19,7 +19,7 @@
 
 Name: openchange
 Version: 2.0
-Release: 9%{?dist}
+Release: 10%{?dist}
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
@@ -79,6 +79,9 @@ Patch5: openchange-1.0-freebusy.patch
 
 # RH bug #1238537
 Patch6: openchange-2.0-samba-4.2.patch
+
+# Fix connection arguments for newer samba
+Patch7: openchange-1.0-fix-connection-args.patch
 
 %description
 OpenChange provides libraries to access Microsoft Exchange servers
@@ -146,6 +149,7 @@ This package provides the server elements for OpenChange.
 %patch4 -p1 -b .symbol-clash
 %patch5 -p1 -b .freebusy
 %patch6 -p1 -b .samba-4.2
+%patch7 -p1 -b .fix-connection-args
 
 %build
 ./autogen.sh
@@ -289,6 +293,9 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Thu Apr 07 2016 Milan Crha <mcrha@redhat.com> - 2.0-10
+- Add a patch to fix connection string (Related: #1322690)
+
 * Mon Jul 20 2015 Milan Crha <mcrha@redhat.com> - 2.0-9
 - Rebuild against updated samba
 
