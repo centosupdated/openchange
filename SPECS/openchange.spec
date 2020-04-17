@@ -23,7 +23,7 @@
 
 Name: openchange
 Version: 2.3
-Release: 24%{?dist}
+Release: 24%{?dist}.0.1
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
