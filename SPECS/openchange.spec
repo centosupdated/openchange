@@ -23,7 +23,7 @@
 
 Name: openchange
 Version: 2.3
-Release: 24%{?dist}.0.2
+Release: 25%{?dist}
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
@@ -314,7 +314,7 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 %endif
 
 %changelog
-* Tue Apr 21 2020 Carl George <carl@redhat.com> - 2.3-24.0.2
+* Mon Apr 20 2020 Milan Crha <mcrha@redhat.com> - 2.3-25
 - Add patch to build against samba 4.11.2
 
 * Mon Dec 02 2019 Milan Crha <mcrha@redhat.com> - 2.3-24
