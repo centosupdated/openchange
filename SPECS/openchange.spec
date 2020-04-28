@@ -23,7 +23,7 @@
 
 Name: openchange
 Version: 2.3
-Release: 23%{?dist}
+Release: 24%{?dist}
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
@@ -90,6 +90,8 @@ Patch12: openchange-2.3-switch-to-python3.patch
 Patch13: openchange-2.3-disable-python3.patch
 %endif
 Patch14: openchange-2.3-covscan.patch
+Patch15: openchange-2.3-samba-4.10-macros.patch
+Patch16: openchange-2.3-samba-4.11.patch
 
 %description
 OpenChange provides libraries to access Microsoft Exchange servers
@@ -166,6 +168,8 @@ This package provides the server elements for OpenChange.
 %patch13 -p1 -b .disable-python3
 %endif
 %patch14 -p1 -b .covscan
+%patch15 -p1 -b .samba-4.10-macros
+%patch16 -p1 -b .samba-4.11
 
 %build
 ./autogen.sh
@@ -208,7 +212,7 @@ cp -r doc/man/man1 $RPM_BUILD_ROOT%{_mandir}
 rm -r apidocs/man/man3
 
 #%if ! %{build_python_package}
-#rm -r $RPM_BUILD_ROOT%{python_sitearch}/openchange
+#rm -r $RPM_BUILD_ROOT%{python3_sitearch}/openchange
 #%endif
 
 %if ! %{build_server_package}
@@ -293,7 +297,7 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 
 %if %{build_python_package}
 %files python
-%{python_sitearch}/openchange
+%{python3_sitearch}/openchange
 %endif
 
 %if %{build_server_package}
@@ -308,6 +312,9 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 %endif
 
 %changelog
+* Mon Dec 02 2019 Milan Crha <mcrha@redhat.com> - 2.3-24
+- Rebuild for newer samba and libldb
+
 * Thu Jul 19 2018 Milan Crha <mcrha@redhat.com> - 2.3-23
 - Address some of the Coverity Scan and clang issues
 
