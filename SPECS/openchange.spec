@@ -23,7 +23,7 @@
 
 Name: openchange
 Version: 2.3
-Release: 25%{?dist}
+Release: 26%{?dist}
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
@@ -93,6 +93,7 @@ Patch14: openchange-2.3-covscan.patch
 Patch15: openchange-2.3-samba-4.10-macros.patch
 Patch16: openchange-2.3-samba-4.11.patch
 Patch17: openchange-2.3-samba-4.11.2.patch
+Patch18: openchange-2.3-samba-4.12.patch
 
 %description
 OpenChange provides libraries to access Microsoft Exchange servers
@@ -172,6 +173,7 @@ This package provides the server elements for OpenChange.
 %patch15 -p1 -b .samba-4.10-macros
 %patch16 -p1 -b .samba-4.11
 %patch17 -p1 -b .samba-4.11.2
+%patch18 -p1 -b .samba-4.12
 
 %build
 ./autogen.sh
@@ -268,14 +270,20 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 
 %files
 %doc COPYING IDL_LICENSE.txt VERSION
-%{_libdir}/libmapi-openchange.so.*
-%{_libdir}/libmapiadmin.so.*
-%{_libdir}/libmapipp.so.*
+%{_libdir}/libmapi-openchange.so.0
+%{_libdir}/libmapi-openchange.so.2.3
+%{_libdir}/libmapiadmin.so.0
+%{_libdir}/libmapiadmin.so.2.3
+%{_libdir}/libmapipp.so.0
+%{_libdir}/libmapipp.so.2.3
 %if %{build_server_package}
-%{_libdir}/libmapiproxy.so.*
-%{_libdir}/libmapistore.so.*
+%{_libdir}/libmapiproxy.so.0
+%{_libdir}/libmapiproxy.so.2.3
+%{_libdir}/libmapistore.so.0
+%{_libdir}/libmapistore.so.2.3
 %endif
-%{_libdir}/libocpf.so.*
+%{_libdir}/libocpf.so.0
+%{_libdir}/libocpf.so.2.3
 
 %files devel
 %{_includedir}/*
@@ -314,6 +322,9 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 %endif
 
 %changelog
+* Mon Jun 08 2020 Milan Crha <mcrha@redhat.com> - 2.3-26
+- Add patch to build against samba 4.12
+
 * Mon Apr 20 2020 Milan Crha <mcrha@redhat.com> - 2.3-25
 - Add patch to build against samba 4.11.2
 
