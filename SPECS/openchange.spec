@@ -23,7 +23,7 @@
 
 Name: openchange
 Version: 2.3
-Release: 37%{?dist}
+Release: 38%{?dist}
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
 URL: http://www.openchange.org/
@@ -43,7 +43,6 @@ BuildRequires: gcc
 BuildRequires: gcc-c++
 BuildRequires: libical-devel
 BuildRequires: libldb-devel
-BuildRequires: libmemcached-devel
 BuildRequires: libtalloc-devel >= %{talloc_version}
 BuildRequires: libtdb-devel
 BuildRequires: pkgconfig
@@ -56,8 +55,12 @@ BuildRequires: samba-common >= %{samba_version}
 BuildRequires: samba-devel >= %{samba_version}
 BuildRequires: samba-libs >= %{samba_version}
 BuildRequires: samba-pidl >= %{samba_version}
-BuildRequires: sqlite-devel
 BuildRequires: zlib-devel
+
+%if %{build_server_package}
+BuildRequires: libmemcached-devel
+BuildRequires: sqlite-devel
+%endif
 
 # Certain versions of libtevent have incorrect
 # internal ABI versions
@@ -94,7 +97,10 @@ Patch15: openchange-2.3-samba-4.10-macros.patch
 Patch16: openchange-2.3-samba-4.11.patch
 Patch17: openchange-2.3-samba-4.12.patch
 Patch18: openchange-2.3-samba-4.13.patch
-
+%if !%{build_server_package}
+Patch19: openchange-2.3-disable-server-reqs.patch
+%endif
+Patch20: openchange-2.3-samba-4.15.patch
 %description
 OpenChange provides libraries to access Microsoft Exchange servers
 using native protocols.
@@ -169,6 +175,10 @@ This package provides the server elements for OpenChange.
 %patch16 -p1 -b .samba-4.11
 %patch17 -p1 -b .samba-4.12
 %patch18 -p1 -b .samba-4.13
+%if !%{build_server_package}
+%patch19 -p1 -b .disable-server-reqs
+%endif
+%patch20 -p1 -b .samba-4.15
 
 %build
 ./autogen.sh
@@ -313,6 +323,10 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 %endif
 
 %changelog
+* Wed Dec 01 2021 Milan Crha <mcrha@redhat.com> - 2.3-38
+- Related: #2013578 (Add patch to build against samba 4.15)
+- Avoid build time dependencies related to server, when it's not built
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.3-37
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
