@@ -23,7 +23,7 @@
 
 Name: openchange
 Version: 2.3
-Release: 27%{?dist}
+Release: 29%{?dist}
 Group: Applications/System
 Summary: Provides access to Microsoft Exchange servers using native protocols
 License: GPLv3+ and Public Domain
@@ -95,6 +95,7 @@ Patch16: openchange-2.3-samba-4.11.patch
 Patch17: openchange-2.3-samba-4.11.2.patch
 Patch18: openchange-2.3-samba-4.12.patch
 Patch19: openchange-2.3-samba-4.13.patch
+Patch20: openchange-2.3-samba-4.15.patch
 
 %description
 OpenChange provides libraries to access Microsoft Exchange servers
@@ -176,6 +177,7 @@ This package provides the server elements for OpenChange.
 %patch17 -p1 -b .samba-4.11.2
 %patch18 -p1 -b .samba-4.12
 %patch19 -p1 -b .samba-4.13
+%patch20 -p1 -b .samba-4.15
 
 %build
 ./autogen.sh
@@ -324,6 +326,12 @@ cp -r apidocs/html/libmapi++/* $RPM_BUILD_ROOT%{_datadir}/devhelp/books/openchan
 %endif
 
 %changelog
+* Thu Nov 25 2021 Milan Crha <mcrha@redhat.com> - 2.3-29
+- Related: #2013596 - Rebuild for samba rebase to 4.15.x
+
+* Wed May 12 2021 Milan Crha <mcrha@redhat.com> - 2.3-28
+- Related: #1944657 - Rebuild for samba rebase to 4.14.4
+
 * Fri Nov 13 2020 Milan Crha <mcrha@redhat.com> - 2.3-27
 - Rebuild for newer samba
 
